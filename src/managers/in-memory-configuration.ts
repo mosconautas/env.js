@@ -55,13 +55,16 @@ export class InMemoryConfiguration extends ConfigurationLoader implements IConfi
             defaultValue?: T;
         };
 
-        const value = process.env[key];
-
-        if (value === undefined) {
+        const value = Reflect.get(process.env, key) ?? null;
+        if (value === null) {
             return options?.defaultValue ?? null;
         }
 
         return options?.parse ? options.parse(value) : value;
+    }
+
+    public setEnv(key: string, value: string): void {
+        Reflect.set(process.env, key, value);
     }
 
     public async set<T>(key: string | string[], value: T): Promise<T> {

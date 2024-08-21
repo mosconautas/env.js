@@ -1,15 +1,15 @@
 {
-    "name": "@mosconautas/config",
+    "name": "@mosconautas/env",
     "version": "0.0.1-alpha.0",
-    "main": "src/index.ts",
-    "types": "src/index.ts",
+    "main": "dist/index.js",
+    "types": "dist/types/index.d.ts",
     "keywords": [],
     "author": "DouglasSerena",
-    "description": "This is a config plugin of mosconautas",
+    "description": "This is a env plugin of mosconautas",
     "license": "GPL-3.0",
     "repository": {
         "type": "git",
-        "url": "git@github.com:mosconautas/config.js.git"
+        "url": "git@github.com:mosconautas/env.js.git"
     },
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
@@ -32,10 +32,6 @@
     "dependencies": {
         "@mosconautas/error": "^0.0.1-alpha.0",
         "dotenv": "^16.3.1",
-        "firebase-admin": "^12.0.0",
-        "js-yaml": "^4.1.0",
-        "lodash": "^4.17.21",
-        "toml": "^3.0.0",
-        "xml2js": "^0.6.2"
+        "lodash": "^4.17.21"
     }
 }

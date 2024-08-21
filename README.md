@@ -1,12 +1,12 @@
-# Plugin de config (in alpha)
+# Plugin de env (in alpha)
 
 ## Instalação
 
 Para instalar o plugin, basta executar o seguinte comando:
 
 ```bash
-npm config set @mosconautas:registry https://npm.pkg.github.com/mosconautas
-npm install @mosconautas/config
+npm env set @mosconautas:registry https://npm.pkg.github.com/mosconautas
+npm install @mosconautas/env
 ```
 
 ## Contribuindo

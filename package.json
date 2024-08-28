@@ -1,15 +1,15 @@
 {
     "name": "@mosconautas/env",
-    "version": "0.0.1-alpha.0",
-    "main": "dist/index.js",
-    "types": "dist/types/index.d.ts",
+    "version": "0.0.1-alpha.1",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
     "keywords": [],
     "author": "DouglasSerena",
     "description": "This is a env plugin of mosconautas",
     "license": "GPL-3.0",
     "repository": {
         "type": "git",
-        "url": "git@github.com:mosconautas/env.js.git"
+        "url": "git+ssh://git@github.com/mosconautas/env.js.git"
     },
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
@@ -30,7 +30,6 @@
         "typescript": "^5.1.6"
     },
     "dependencies": {
-        "@mosconautas/error": "^0.0.1-alpha.0",
         "dotenv": "^16.3.1",
         "lodash": "^4.17.21"
     }

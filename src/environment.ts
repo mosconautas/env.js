@@ -1,55 +1,70 @@
-export interface IEnvironment
-    extends IEnvironmentGetter,
-        IEnvironmentSetter,
-        IEnvironmentHas,
-        IEnvironmentLoader,
-        IEnvironmentUnsetter {}
+import get from "lodash/get";
+import has from "lodash/has";
+import set from "lodash/set";
+import unset from "lodash/unset";
+import { EnvironmentLoader } from "./environment.loader";
+import { MissingEnvironmentException } from "./facade";
+import { IEnvironment } from "./ports";
 
-export interface IEnvironmentGetter {
-    /**
-     * @description Get a environment value.
-     * @example
-     * // config.json
-     * {
-     *  port: 8080,
-     *  logger: {
-     *    level: "debug"
-     *  }
-     * }
-     *
-     * // main.ts
-     * config.get("port") // 8080
-     * config.get("logger") // { level: "debug" }
-     * config.get("logger.level") // "debug"
-     * config.get(["logger", "level"]) // debug
-     */
-    get(key: string | string[]): string | null;
-    get<T = string | object>(key: string | string[], options?: { parse?(value: string): T }): T | null;
-    get<T = string | object>(key: string | string[], options?: { defaultValue: T; parse?(value: string): T }): T;
-}
+export class Environment extends EnvironmentLoader implements IEnvironment {
+    protected static _instance: Environment;
+    public static get instance(): Environment {
+        if (!Environment._instance) {
+            Environment._instance = new Environment();
+        }
 
-export interface IEnvironmentSetter {
-    /**
-     * @description Set a environment value.
-     */
-    set<T>(key: string | string[], value: T): Promise<T>;
-}
+        return Environment._instance;
+    }
 
-export interface IEnvironmentUnsetter {
-    /**
-     * @description Unset a environment value.
-     */
-    unset(key: string | string[]): Promise<boolean>;
-}
+    constructor();
+    constructor(uri: string);
+    constructor(source: Record<string, string>);
+    constructor(sourceOrUri?: Record<string, string> | string) {
+        super();
 
-export interface IEnvironmentHas {
-    /**
-     * @description Check if a environment value exists.
-     */
-    has(key: string | string[]): boolean;
-}
+        if (sourceOrUri) {
+            this.load(sourceOrUri);
+        }
+    }
 
-export interface IEnvironmentLoader {
-    load(uri: string, settings?: { override?: boolean; cwd?: string }): Promise<void>;
-    load(source: Record<string, string>, settings?: { override?: boolean; cwd?: string }): Promise<void>;
+    public get<T = string>(key: string, options?: { parse?(value: string): T }): T | null {
+        const value = get<any, any>(process.env, key) ?? null;
+
+        if (value === null) {
+            return null;
+        }
+
+        return options?.parse ? options.parse(value) : value;
+    }
+
+    public getOrDefault<T = string>(key: string, options: { defaultValue: T; parse?(value: string): T }): T {
+        const value = this.get<T>(key, options);
+
+        if (value === null || value === undefined) {
+            return options.defaultValue;
+        }
+
+        return value;
+    }
+
+    public require<T = string>(key: string, options?: { parse?(value: string): T }): T {
+        const value = this.get<T>(key, options);
+
+        if (value === null || value === undefined) {
+            throw new MissingEnvironmentException(key.toString());
+        }
+
+        return value;
+    }
+    public async set<T>(key: string | string[], value: T): Promise<T> {
+        return set<T>(process.env, key, value);
+    }
+
+    public async unset(key: string | string[]): Promise<boolean> {
+        return unset(process.env, key);
+    }
+
+    public has(key: string | string[]): boolean {
+        return has(process.env, key);
+    }
 }
